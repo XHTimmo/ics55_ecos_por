@@ -6,6 +6,10 @@
 
 ![P2 典型后仿波形与门限抽样](reports/summary.svg)
 
+## 许可证
+
+本项目公开发布的原创内容采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方依赖和内部验证包的使用范围见 [NOTICE.md](NOTICE.md)。
+
 ## 快速开始
 
 在工程根目录执行 `make test`，仅需 Python 3.10+、GNU Make、Icarus Verilog 和 Yosys。测试涵盖行为模型、16 组电源域集成序列、128 组同步释放及停钟测试、通用综合和综合后回放。`make check-package` 从白名单生成源码包，解包后重跑数字测试。
@@ -26,7 +30,7 @@
 | `make replay gate-replay mapped-replay` | 在 RTL、通用综合网表、9T 映射网表上回放 18 组模拟边沿 |
 | `make package internal-package check-internal` | 生成两个压缩包，验证摘要后在临时目录合并解包并回放 |
 
-`dist/` 下源码包与内部包均带 SHA-256。两个归档解至同一父目录会合并到 `ics55_ecos_por/`。外部模型、规则、标准单元库与许可证不在包内。内部包包含工艺相关视图和本地日志，限授权环境使用。详细说明见 [交付边界](NOTICE.md)。
+`dist/` 下源码包与内部包均带 SHA-256。两个归档解至同一父目录会合并到 `ics55_ecos_por/`。外部模型、规则、标准单元库与商业工具许可证不在包内。源码包包含本项目的 `LICENSE`。原始 P2 内部验收快照对应提交 `33de592`，校验该快照时请使用该提交的源码。内部包包含工艺相关视图和本地日志，限授权环境使用。详细说明见 [交付边界](NOTICE.md)。
 
 ## 阅读顺序
 
