@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
 VERSION=(ROOT/'VERSION').read_text().strip()
-NAME='ics55_ecos_por'
+NAME='ics55_por'
 DIST=ROOT/'dist'
 INTERNAL=ROOT/'internal'
 PHYS=ROOT/'build/physical'

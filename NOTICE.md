@@ -1,6 +1,6 @@
 # 文件来源和交付范围
 
-项目 `ics55_ecos_por` 采用分包交接。本项目公开发布的原创内容采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖仍受各自的许可条款约束。该授权不涵盖 `internal/` 内部评审材料。
+项目 `ics55_por` 采用分包交接。本项目公开发布的原创内容采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。第三方材料和外部依赖仍受各自的许可条款约束。该授权不涵盖 `internal/` 内部评审材料。
 
 版本和验收方式参考本机 TouchKey 0.2.0-b7。未复制 TouchKey 的模拟核心、处理器、固件或归档物理视图。
 
