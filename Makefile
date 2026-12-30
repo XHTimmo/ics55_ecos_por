@@ -15,6 +15,29 @@ export KLAYOUT KLAYOUT_LIBDIR
 
 test: behavior rtl synth soc
 
+.PHONY: ip-test ip-build ip-package ip-signoff
+ip-test: test
+	$(IVERILOG) $(IVFLAGS) -g2012 -s p3e_tb -o build/p3e.vvp models/*.sv rtl/por_sync.v tests/p3e_tb.sv
+	$(VVP) build/p3e.vvp
+	$(IVERILOG) $(IVFLAGS) -g2012 -DR5 -s p3e_tb -o build/p3dr5.vvp models/*.sv rtl/por_sync.v tests/p3e_tb.sv
+	$(VVP) build/p3dr5.vvp
+	$(PYTHON) -m unittest discover -s tests -p 'test_*.py'
+
+IP_VARIANT ?= p3e
+IP_FLAGS = $(if $(filter p3dR5,$(IP_VARIANT)),--r5,$(if $(filter p3e,$(IP_VARIANT)),,$(error IP_VARIANT must be p3e or p3dR5)))
+ip-build:
+	$(PYTHON) ip_flow.py all $(IP_FLAGS)
+
+.PHONY: ip-xor
+ip-xor:
+	$(PHYS_PYTHON) integration.py
+
+ip-package: ip-test
+	$(PYTHON) ip_package.py $(IP_FLAGS)
+
+ip-signoff:
+	$(PYTHON) ip_check.py --signoff $(IP_FLAGS)
+
 .PHONY: soc
 soc:
 	mkdir -p build
@@ -79,8 +102,9 @@ timing:
 
 mapped-replay:
 	mkdir -p build
-	$(IVERILOG) $(IVFLAGS) -g2012 -s replay_tb -o build/replay_mapped.vvp internal/digital/cell.v internal/digital/sync_ics55.v tests/replay_tb.sv
-	$(PYTHON) replay.py internal/evidence build/replay_mapped.vvp
+	$(IVERILOG) $(IVFLAGS) -g2012 -s replay_tb -o build/replay_mapped.vvp $(MAPPED_DIR)/cell.v $(MAPPED_DIR)/sync_ics55.v tests/replay_tb.sv
+	$(PYTHON) replay.py $(REPLAY_DIR) build/replay_mapped.vvp
+MAPPED_DIR ?= internal/digital
 
 integration: evidence layout schematic
 	$(PHYS_PYTHON) integration.py

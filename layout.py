@@ -11,6 +11,9 @@ ly=k.Layout()
 ly.dbu=.001
 cell=ly.create_cell(TOP)
 parts=flatten(physical())
+# The expanded capacitor bank occupies two rows below the devices.
+expanded = sum(d.model=='mom_3t' for d in parts)>12
+shift = 24000 if expanded else 0
 buses=defaultdict(list)
 ports=['c','io','g','rst']
 
@@ -51,12 +54,20 @@ def route(net,x,y,track,metal='MET1'):
     buses[net].append((track,y,3))
 
 
+# Put the hysteresis switches next to the comparator outputs they load.
+placement = list(parts)
+if expanded:
+    for switch, last in [('Xdet_Xi','Xdet_Xio_Xn2'),('Xdet_Xc','Xdet_Xcore_Xn2')]:
+        item = next(d for d in placement if d.name==switch)
+        placement.remove(item)
+        placement.insert(next(j for j,d in enumerate(placement) if d.name==last)+1,item)
+
 x=4000
-for d in parts:
+for d in placement:
     if len(d.pins)!=4:
         continue
     p=pars(d); w=p['w']; length=p['l']
-    y=23000
+    y=23000+shift
     points=device(d.model,x,y,w=w,l=length,nf=1,gc='top',guard=0)
     pm=d.model.startswith('p')
     od='od3p3' in d.model
@@ -73,17 +84,31 @@ for d in parts:
 for d in parts:
     if not d.model.startswith('vpnp'):
         continue
-    for key,metal,dx,dy,_ in device(d.model,x,23000):
-        route(d.pins['CBE'.index(key)],x+dx,23000+dy,x+dx+dict(B=-600,C=600,E=0)[key])
+    for key,metal,dx,dy,_ in device(d.model,x,23000+shift):
+        route(d.pins['CBE'.index(key)],x+dx,23000+shift+dy,x+dx+dict(B=-600,C=600,E=0)[key])
     x+=16000
 
 # Separate M5 trunks carry the MOM terminals past the device row.
 x=3000
+row=0
 for d in parts:
     if d.model!='mom_3t':
         continue
-    p=pars(d); y=2800
-    for key,metal,dx,dy,_ in device(d.model,x,y,lf=p['lf'],nf=int(p['nf']),bm=1,tm=3,shielding=0):
+    p=pars(d)
+    if expanded and not row and x>340000:
+        row=1
+        x=3000
+    y=2800+row*24000
+    args=dict(lf=p['lf'],nf=int(p['nf']),bm=1,tm=3,shielding=0)
+    if row:
+        # Shift each entire PCell to clear the first row's vertical MET5 wires.
+        _,defaults,_,paint=(draw.DEVICES|extra2.DEVICES)[d.model]
+        params=dict(defaults(d.model),**args,doports=1)
+        offsets=[v[2] for v in paint(d.model,params).layers()[1] if v[4]]
+        occupied=[a for group in buses.values() for a,_,m in group if m==5]
+        while any(abs(x+dx-z)<450 for dx in offsets for z in occupied):
+            x+=5
+    for key,metal,dx,dy,_ in device(d.model,x,y,**args):
         nx=x+dx
         if key=='B':
             yy=y+dy
@@ -108,11 +133,13 @@ resistors=[d for d in parts if d.model=='re_ppo_sab_3t']
 for name,chain in groupby(resistors,lambda d:d.name.rsplit('_',1)[0]):
     group=list(chain)
     for j,d in enumerate(group):
-        p=pars(d); y=60000
+        p=pars(d); y=60000+shift
         device(d.model,x-225,y,w=p['w'],l=p['l'],guard=0)
         bot=y-255; top=y+round(p['l']*1000)+255
         if j==0:
             resistor_pin(d.pins[0],x,bot)
+        if d.pins[1]=='ready':
+            resistor_pin('ready',x,top if j%2==0 else bot)
         end=top if j%2==0 else bot
         if j+1==len(group):
             resistor_pin(d.pins[1],x,end)
@@ -122,13 +149,21 @@ for name,chain in groupby(resistors,lambda d:d.name.rsplit('_',1)[0]):
         x+=1350
     x+=500
 
-device('pguard',1500,57000,w=353,l=205)
-for xx in (1425,354575): route('g',xx,57500,xx)
+guard_width = 361 if x>353000 else 353
+device('pguard',1500,57000+shift,w=guard_width,l=205)
+for xx in (1425,1575+guard_width*1000): route('g',xx,57500+shift,xx)
 cell.flatten(True)
 order=ports+sorted(set(buses)-set(ports))
+local_tracks = {}
+if expanded:
+    # The two comparators share local track heights in disjoint x intervals.
+    for prefix,flag in [('Xdet_Xio_', 'Xdet_ib'),('Xdet_Xcore_', 'Xdet_cb')]:
+        for j,net in enumerate([prefix+'src',prefix+'l',prefix+'out',flag]):
+            local_tracks[net] = 48800+j*550
+    local_tracks.update(io_ok=51100,core_ok=51800,Xdet_bias=52500)
 for i,net in enumerate(order):
-    y=37000+i*480
-    assert y<56000,(y,net)
+    y=local_tracks.get(net,37000+shift+i*480)
+    assert y<56000+shift,(y,net)
     pts=buses[net]
     for xx,yy,m in pts:
         box('MET'+str(m),xx-90,min(yy,y)-90,xx+90,max(yy,y)+90)

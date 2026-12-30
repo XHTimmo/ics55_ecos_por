@@ -1,0 +1,19 @@
+{
+  "candidate": "p3e",
+  "classification": "engineering preview",
+  "devices": 331,
+  "erc": 6,
+  "pex_recovery_pass": 20,
+  "pex_combined_pass": 15,
+  "mc_pass": 10,
+  "mc_holdout_pass": 12,
+  "blockers": [
+    "ERC: 6 unresolved markers",
+    "PEX TT: 15/20 meet thresholds and recovery",
+    "Standalone detector: invalid edge sequences or thresholds",
+    "Mismatch replay: 10/100 pass startup, thresholds and recovery",
+    "detector_2001.csv: 0/100 passed",
+    "mc_replay_2001.csv: 12/100 passed"
+  ],
+  "foundry_signoff": false
+}

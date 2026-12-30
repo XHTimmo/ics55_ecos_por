@@ -16,7 +16,8 @@ def group_cells():
         grouped=[]
         for key,items in groupby(devices,lambda d:d.name.rsplit('_',1)[0] if d.model=='re_ppo_sab_3t' else d.name):
             chain=list(items)
-            if len(chain)==1:
+            # A tapped divider has an externally visible intermediate node.
+            if len(chain)==1 or any(d.pins[1] in ports for d in chain[:-1]):
                 grouped.extend(chain); continue
             model='chain_'+key[1:]
             nets=['a']+[f't{i}' for i in range(len(chain)-1)]+['b']

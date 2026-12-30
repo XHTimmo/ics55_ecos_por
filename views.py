@@ -30,6 +30,10 @@ def design():
 
 
 def physical():
+    # Isolated candidate builds use the exact hierarchy used by ngspice.
+    candidate = ROOT/'candidate.sp'
+    if ROOT.name in ('ip_p3e','ip_p3dR5') and candidate.is_file():
+        return cells_from(candidate.read_text())
     # Local M6 is a thick metal. The community three-terminal PCell and
     # recognition deck support unshielded MOM on M1-M3. Keep nominal C_ab.
     from map_rc import capacitance

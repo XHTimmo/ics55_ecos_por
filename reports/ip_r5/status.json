@@ -1,0 +1,26 @@
+{
+  "candidate": "p3dR5",
+  "classification": "engineering preview",
+  "devices": 313,
+  "erc": 8,
+  "pex_recovery_pass": 17,
+  "pex_combined_pass": 0,
+  "mc_pass": 100,
+  "mc_holdout_pass": 97,
+  "blockers": [
+    "ERC: 8 unresolved markers",
+    "Schematic compare: 35/65 pass thresholds and recovery",
+    "Schematic holdout: 17/45 pass thresholds and recovery",
+    "Schematic depth: 3/24 pass thresholds and recovery",
+    "Schematic load: 12/24 pass thresholds and recovery",
+    "Schematic fine: 0/3 pass thresholds and recovery",
+    "Schematic short0.25: 0/6 pass thresholds and recovery",
+    "Schematic short0.5: 0/6 pass thresholds and recovery",
+    "Schematic rails: 9/16 pass thresholds and recovery",
+    "PEX TT: 0/20 meet thresholds and recovery",
+    "Standalone detector: invalid edge sequences or thresholds",
+    "detector_2001.csv: 97/100 passed",
+    "mc_replay_2001.csv: 97/100 passed"
+  ],
+  "foundry_signoff": false
+}

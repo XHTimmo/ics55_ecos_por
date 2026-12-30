@@ -1,0 +1,9 @@
+variant,case,mos,temp_C,core_V,io_V,res,mom,fall_us,load_fF,depth,max_step_ns,io_flag_V,io_flag_us,io_good_V,io_good_us,io_assert_V,io_assert_us,io_fast_peak_V,core_flag_V,core_flag_us,core_good_V,core_good_us,core_assert_V,core_assert_us,core_fast_peak_V,status,functional_status,core_threshold_status,io_threshold_status,overall_status,recovery_edges,relative_to_full_core_ns
+p3b,7,ss,-40,1.08,2.97,ff,ff,1.0,50.0,1.0,10,,,,,,,0.620501,0.743764,0.533708,,,0.473295,0.963023,0.016974,FAIL,FAIL,LIMIT,MISSING,FAIL,1,-0.501
+p3b,8,ss,-40,1.08,2.97,ss,ss,1.0,50.0,1.0,10,,,,,1.982729,0.55778,1.126802,0.730519,0.554733,,,0.45,1.094632,0.073458,PASS,PASS,LIMIT,LIMIT,FAIL,1,-2.254
+p3c,7,ss,-40,1.08,2.97,ff,ff,1.0,50.0,1.0,10,,,,,,,0.620501,0.740504,0.538883,,,0.547692,0.844934,0.017388,FAIL,FAIL,LIMIT,MISSING,FAIL,1,0.48
+p3c,8,ss,-40,1.08,2.97,ss,ss,1.0,50.0,1.0,10,,,,,1.982778,0.557753,1.126802,0.728521,0.557904,,,0.496011,0.926966,0.07346,PASS,PASS,LIMIT,LIMIT,FAIL,1,0.688
+p3cBoost,7,ss,-40,1.08,2.97,ff,ff,1.0,50.0,1.0,10,,,,,,,0.620501,0.740504,0.538883,,,0.56355,0.819762,0.339659,FAIL,FAIL,LIMIT,MISSING,FAIL,1,1.927
+p3cBoost,8,ss,-40,1.08,2.97,ss,ss,1.0,50.0,1.0,10,,,,,1.982754,0.557766,1.126801,0.72852,0.557905,,,0.636781,0.703522,0.552352,FAIL,FAIL,LIMIT,LIMIT,FAIL,3,1.595 22.393 992.93
+p3cIO,7,ss,-40,1.08,2.97,ff,ff,1.0,50.0,1.0,10,,,,,1.654741,0.743084,0.826056,0.740504,0.538883,,,0.547692,0.844934,0.017388,PASS,PASS,LIMIT,LIMIT,FAIL,1,0.48
+p3cIO,8,ss,-40,1.08,2.97,ss,ss,1.0,50.0,1.0,10,,,,,2.04854,0.520599,1.499934,0.728521,0.557904,,,0.496011,0.926966,0.07346,PASS,PASS,LIMIT,LIMIT,FAIL,1,0.688

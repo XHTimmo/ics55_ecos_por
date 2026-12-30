@@ -6,7 +6,9 @@ from views import ROOT,TOP
 out=ROOT/'build/physical'
 ly=k.Layout();ly.read(str(out/'core.gds'));cell=ly.top_cell()
 assert ly.dbu==.001 and cell.name==TOP
-boundary=k.Box(0,0,356000,264000)
+width = 368 if cell.bbox().right>356000 else 356
+height = 288 if cell.bbox().top>264000 else 264
+boundary=k.Box(0,0,width*1000,height*1000)
 assert boundary.contains(cell.bbox().p1) and boundary.contains(cell.bbox().p2)
 metal=k.Region(cell.shapes(ly.layer(84,1))).merged()
 markers=k.Region(cell.shapes(ly.layer(84,6)))
@@ -24,12 +26,12 @@ assert set(pins)=={'c','io','g','rst'} and markers.count()==4
 def rect(coords):
     return '      RECT '+' '.join(f'{n/1000:.3f}' for n in coords)+' ;'
 
-lef=['VERSION 5.8 ;','BUSBITCHARS "[]" ;','DIVIDERCHAR "/" ;',f'MACRO {TOP}','  CLASS BLOCK ;','  ORIGIN 0 0 ;','  SIZE 356 BY 264 ;']
+lef=['VERSION 5.8 ;','BUSBITCHARS "[]" ;','DIVIDERCHAR "/" ;',f'MACRO {TOP}','  CLASS BLOCK ;','  ORIGIN 0 0 ;',f'  SIZE {width} BY {height} ;']
 lib=['library (ics55_por_interface) {','  delay_model : table_lookup;', '  time_unit : "1ns";', '  voltage_unit : "1V";', '  current_unit : "1mA";', '  pulling_resistance_unit : "1kohm";', '  capacitive_load_unit (1,pf);','  leakage_power_unit : "1nW";']
 for edge in ('rise','fall'):
     for key,v in [('input_threshold',50),('output_threshold',50),('slew_lower_threshold',20),('slew_upper_threshold',80)]:
         lib.append(f'  {key}_pct_{edge} : {v};')
-lib.extend([f'  cell ({TOP}) {{','    area : 93984;', '    is_macro_cell : true;'])
+lib.extend([f'  cell ({TOP}) {{',f'    area : {width*height};', '    is_macro_cell : true;'])
 for pin in ('c','io','g','rst'):
     use={'c':'POWER','io':'POWER','g':'GROUND','rst':'SIGNAL'}[pin]
     direction='OUTPUT' if pin=='rst' else 'INOUT'
