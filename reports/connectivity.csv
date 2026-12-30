@@ -1,0 +1,6 @@
+corner,devices,nets,wire_R,wire_C
+typ,305,264,29868,24127
+cbest,305,264,29868,23975
+cworst,305,264,29868,24411
+rcbest,305,264,29868,24674
+rcworst,305,264,29868,23924

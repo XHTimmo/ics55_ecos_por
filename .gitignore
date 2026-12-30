@@ -1,0 +1,7 @@
+/build/
+/dist/
+/internal/
+/local.mk
+/simulations/
+__pycache__/
+*.pyc

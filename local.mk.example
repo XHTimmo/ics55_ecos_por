@@ -1,0 +1,13 @@
+# COMMUNITY includes model/ngspice, tech/klayout, pv/klayout and tech/kpex.
+COMMUNITY := $(HOME)/ics55-flow.bn9zt2
+PDK := $(HOME)/icsprout55-pdk
+PHYS_PYTHON := $(COMMUNITY)/.venv/bin/python
+XSCHEM := $(COMMUNITY)/x/usr/bin/xschem
+XSCHEMRC := $(COMMUNITY)/ics55/libs.tech/xschem/xschemrc
+XSCHEM_SHAREDIR := $(COMMUNITY)/x/usr/share/xschem
+# Override for tools installed outside the local environment.
+# YOSYS_MAP := /path/to/yosys-0.68
+# STA := /path/to/sta
+# IVERILOG := iverilog
+# IVFLAGS :=
+# VVP := vvp

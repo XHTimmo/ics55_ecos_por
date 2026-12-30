@@ -1,0 +1,23 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=X1"}
+V {}
+S {}
+E {}
+B 4 -60 -45 60 45 {}
+T {ics55_por_rc} -60 -65 0 0 0.24 0.24 {}
+T {@name} -60 51 0 0 0.21 0.21 {layer=13}
+B 5 -82.5 -32.5 -77.5 -27.5 {name=c dir=inout}
+L 4 -80 -30 -60 -30 {}
+T {c} -54 -36 0 0 0.22 0.22 {}
+B 5 -82.5 -12.5 -77.5 -7.5 {name=io dir=inout}
+L 4 -80 -10 -60 -10 {}
+T {io} -54 -16 0 0 0.22 0.22 {}
+B 5 -82.5 7.5 -77.5 12.5 {name=g dir=inout}
+L 4 -80 10 -60 10 {}
+T {g} -54 4 0 0 0.22 0.22 {}
+B 5 -82.5 27.5 -77.5 32.5 {name=rst dir=inout}
+L 4 -80 30 -60 30 {}
+T {rst} -54 24 0 0 0.22 0.22 {}
