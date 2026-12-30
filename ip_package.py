@@ -16,7 +16,7 @@ from views import TOP
 from wave import CORNERS
 
 VARIANT = 'p3e'
-NAME = 'ics55_ecos_por-p3e-preview'
+NAME = 'ics55_por-p3e-preview'
 DIST = ROOT/'dist'
 
 
@@ -167,6 +167,6 @@ if __name__=='__main__':
     parser.add_argument('--r5',action='store_true')
     if parser.parse_args().r5:
         VARIANT = 'p3dR5'
-        NAME = 'ics55_ecos_por-p3dR5-preview'
+        NAME = 'ics55_por-p3dR5-preview'
         WORK = ROOT/'build/ip_p3dR5'
     main()

@@ -14,15 +14,15 @@ P3E 用于复核快速响应与布线寄生，P3D-R5 用于大面积匹配器件
 
 | 位置 | 内容 |
 |---|---|
-| `dist/ics55_ecos_por-p3e-preview-source.tar.gz` | 独立白名单 `ip.files` 中的源文件、测试、文档、汇总数据和包状态。保留历史 P2 文件供基线重建 |
-| `dist/ics55_ecos_por-p3e-preview-internal.tar.gz` | 授权环境内部使用，含工艺相关视图、仿真记录、局部工具路径和数字映射证据 |
+| `dist/ics55_por-p3e-preview-source.tar.gz` | 独立白名单 `ip.files` 中的源文件、测试、文档、汇总数据和包状态。保留历史 P2 文件供基线重建 |
+| `dist/ics55_por-p3e-preview-internal.tar.gz` | 授权环境内部使用，含工艺相关视图、仿真记录、局部工具路径和数字映射证据 |
 | `build/ip_p3e/analog/xschem/` | 22 张候选原理图及符号。根目录 `analog/xschem/` 仍属 P2 |
 | `build/ip_p3e/build/physical/` | `core.gds`、`core.spice`、`core.cdl`、`ics55_por_rc.lef`、`ics55_por_rc.lib` 和 `ports.json`。另含五角完整和降阶寄生网表 |
 | `build/ip_p3e/build/` | 标准单元功能模型、同步器综合网表、16 角 STA 日志和 Xschem 导出结果 |
 
-P3D-R5 的独立归档使用文件名前缀 `ics55_ecos_por-p3dR5-preview`，候选目录改为 `build/ip_p3dR5/`。其余层次与 P3E 相同。两种归档的源码及对照报告共享，`IP_STATUS.json` 和内部视图分别对应文件名标识的方案。
+P3D-R5 的独立归档使用文件名前缀 `ics55_por-p3dR5-preview`，候选目录改为 `build/ip_p3dR5/`。其余层次与 P3E 相同。两种归档的源码及对照报告共享，`IP_STATUS.json` 和内部视图分别对应文件名标识的方案。
 
-以 P3E 为例，同版两个归档解至同一个父目录，合并到 `ics55_ecos_por-p3e-preview/`。先在归档所在目录运行 `sha256sum -c ics55_ecos_por-p3e-preview-*.tar.gz.sha256`，再在合并目录内执行 `sha256sum -c source.sha256 internal.sha256` 及 `python3 ip_check.py`。原厂模型、KPEX 适配副本、完整标准单元库和规则库均不在包内。测试网表含本地文件路径，复建时使用生成脚本。交付许可参见 [NOTICE.md](../NOTICE.md)。
+以 P3E 为例，同版两个归档解至同一个父目录，合并到 `ics55_por-p3e-preview/`。先在归档所在目录运行 `sha256sum -c ics55_por-p3e-preview-*.tar.gz.sha256`，再在合并目录内执行 `sha256sum -c source.sha256 internal.sha256` 及 `python3 ip_check.py`。原厂模型、KPEX 适配副本、完整标准单元库和规则库均不在包内。测试网表含本地文件路径，复建时使用生成脚本。交付许可参见 [NOTICE.md](../NOTICE.md)。
 
 ## 复建与验收
 
